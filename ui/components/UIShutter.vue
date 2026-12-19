@@ -4,11 +4,11 @@
         :class="{ 'nrdb-ui-shutter--disabled': !state.enabled }"
         :style="{ '--sky-color': skyColor, '--cover-color': color, '--button-color': buttonColor }"
     >
-        <label
+        <div
             v-if="showLabel && props.label"
             class="nrdb-ui-shutter-label"
             :style="{ textAlign: labelAlignment }"
-        >{{ props.label }}</label>
+        >{{ props.label }}</div>
         <div class="nrdb-ui-shutter-body">
             <div v-if="props.showGraphic" class="nrdb-ui-shutter-window">
                 <div class="nrdb-ui-shutter-cover" :style="{ height: coverHeightPct + '%' }">
@@ -78,6 +78,9 @@ import { mapState } from 'vuex'
 
 const DRAG_REVERT_TIMEOUT_MS = 10000
 const SLAT_COUNT = 10
+// pitch (bar + gap) of one slat in px: 10 slats fill the ~90px tall window
+const SLAT_PITCH_PX = 9
+const SLAT_MIN_PX = 2
 
 const BUTTON_ICON_SETS = {
     arrow: { mode: 'fill', up: 'M12 4l8 9h-5v7H9v-7H4z', down: 'M12 20l-8-9h5V4h6v7h5z' },
@@ -108,10 +111,7 @@ export default {
             return this.messages[this.id]
         },
         hasPosition () {
-            return this.msg !== undefined && this.msg !== null && this.msg.position !== undefined && this.msg.position !== null
-        },
-        hasSlats () {
-            return this.msg !== undefined && this.msg !== null && this.msg.slats !== undefined && this.msg.slats !== null
+            return this.msg?.position != null
         },
         isBlind () {
             return this.props.shutterType === 'blind'
@@ -120,13 +120,13 @@ export default {
             if (this.localPosition !== null) {
                 return this.localPosition
             }
-            return this.hasPosition ? this.msg.position : 0
+            return this.msg?.position ?? 0
         },
         displaySlats () {
             if (this.localSlats !== null) {
                 return this.localSlats
             }
-            return this.hasSlats ? this.msg.slats : 0
+            return this.msg?.slats ?? 0
         },
         closedAt100 () {
             return this.props.zeroMeans !== 'closed'
@@ -142,17 +142,11 @@ export default {
             const s = this.displaySlats
             return Math.min(1, Math.max(0, s / 100))
         },
-        slatPitchPx () {
-            // approximate pitch of a slat (bar + gap) within the cover, in px, assuming ~90px tall cover at 100% closed
-            return 9
-        },
         slatHeightPx () {
-            const minPx = 2
-            const maxPx = this.slatPitchPx - 1
-            return minPx + this.slatClosedFraction * (maxPx - minPx)
+            return SLAT_MIN_PX + this.slatClosedFraction * (SLAT_PITCH_PX - 1 - SLAT_MIN_PX)
         },
         slatGapPx () {
-            return Math.max(1, this.slatPitchPx - this.slatHeightPx)
+            return Math.max(1, SLAT_PITCH_PX - this.slatHeightPx)
         },
         positionText () {
             if (!this.hasPosition && this.localPosition === null) {
