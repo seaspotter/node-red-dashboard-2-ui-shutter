@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.3.2](https://github.com/seaspotter/node-red-dashboard-2-ui-shutter/compare/v0.3.1...v0.3.2) (2026-12-19)
+
+
+### Bug Fixes
+
+* use ffElementSizer (elementSizer is deprecated) ([a4681b8](https://github.com/seaspotter/node-red-dashboard-2-ui-shutter/commit/a4681b8874b0a4bb3fc8bf2717c0d7da30d280a3))
+* use ffElementSizer in the editor, falling back to elementSizer ([517cd99](https://github.com/seaspotter/node-red-dashboard-2-ui-shutter/commit/517cd999c5512d3703e4391972f7a9b03555cbc5))
+* use the configured topic on every output ([31436f8](https://github.com/seaspotter/node-red-dashboard-2-ui-shutter/commit/31436f8855816ffa7c3dc5483abb02d31d7a829a))
+* use the configured topic on every output ([f174747](https://github.com/seaspotter/node-red-dashboard-2-ui-shutter/commit/f17474717e86bd71e6df3248837915eca607fe5c))
+
 ## [0.3.1](https://github.com/seaspotter/node-red-dashboard-2-ui-shutter/compare/v0.3.0...v0.3.1) (2026-10-15)
 
 
