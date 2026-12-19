@@ -90,11 +90,6 @@ function ct(e, t) {
     }), o && t(o.proxiedTarget);
   }
 }
-/*!
- * vuex v4.1.0
- * (c) 2022 Evan You
- * @license MIT
- */
 var dt = "store";
 function x(e, t) {
   Object.keys(e).forEach(function(i) {
@@ -801,12 +796,10 @@ const kt = (e, t) => {
     }
   },
   mounted() {
-    var e, t, i;
-    (e = this.$socket) == null || e.on("widget-load:" + this.id, this.onLoad), (t = this.$socket) == null || t.on("msg-input:" + this.id, this.onMsgInput), (i = this.$socket) == null || i.emit("widget-load", this.id);
+    this.$socket?.on("widget-load:" + this.id, this.onLoad), this.$socket?.on("msg-input:" + this.id, this.onMsgInput), this.$socket?.emit("widget-load", this.id);
   },
   unmounted() {
-    var e, t;
-    (e = this.$socket) == null || e.off("widget-load:" + this.id, this.onLoad), (t = this.$socket) == null || t.off("msg-input:" + this.id, this.onMsgInput), clearTimeout(this.revertTimer), clearTimeout(this.revertTimerSlats);
+    this.$socket?.off("widget-load:" + this.id, this.onLoad), this.$socket?.off("msg-input:" + this.id, this.onMsgInput), clearTimeout(this.revertTimer), clearTimeout(this.revertTimerSlats);
   },
   methods: {
     onLoad(e) {
