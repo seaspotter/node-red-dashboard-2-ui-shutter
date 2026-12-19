@@ -62,7 +62,11 @@
             // an existing blind's 4th (slats) wire back down to 3 outputs
             this.outputs = this.shutterType === 'blind' ? 4 : 3
 
-            $('#node-input-size').elementSizer({
+            // elementSizer was renamed to ffElementSizer in newer @flowfuse/node-red-dashboard;
+            // keep the old name as a fallback for older dashboard versions
+            const $size = $('#node-input-size')
+            const sizer = $size.ffElementSizer ? 'ffElementSizer' : 'elementSizer'
+            $size[sizer]({
                 width: '#node-input-width',
                 height: '#node-input-height',
                 group: '#node-input-group'
