@@ -61,7 +61,7 @@ module.exports = function (RED) {
 
             const numOutputs = node.shutterType === 'blind' ? 4 : 3
             const out = new Array(numOutputs).fill(null)
-            const topic = msg.topic
+            const topic = node.topic || msg.topic
 
             function withTopic (m) {
                 if (topic) {

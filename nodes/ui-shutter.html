@@ -82,22 +82,13 @@
                 types: ['msg']
             })
 
-            $('#node-input-upValue').typedInput({
-                default: 'bool',
-                typeField: '#node-input-upValueType',
-                types: ['str', 'num', 'bool', 'json']
-            })
-
-            $('#node-input-downValue').typedInput({
-                default: 'bool',
-                typeField: '#node-input-downValueType',
-                types: ['str', 'num', 'bool', 'json']
-            })
-
-            $('#node-input-stopValue').typedInput({
-                default: 'bool',
-                typeField: '#node-input-stopValueType',
-                types: ['str', 'num', 'bool', 'json']
+            const valueFields = ['upValue', 'downValue', 'stopValue']
+            valueFields.forEach(function (name) {
+                $('#node-input-' + name).typedInput({
+                    default: 'bool',
+                    typeField: '#node-input-' + name + 'Type',
+                    types: ['str', 'num', 'bool', 'json']
+                })
             })
 
             function toggleBlindRows () {
