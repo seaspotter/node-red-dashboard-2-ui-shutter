@@ -72,7 +72,7 @@ through - its outputs only ever carry commands (see below).
 | 3 | Set position | number 0-100 | `msg.action = 'position'` | X | X |
 | 4 | Set slats | number 0-100 | `msg.action = 'slats'` | | X |
 
-`msg.topic` is set on every output when `topic` is configured. Each user action (button press, or slider
+`msg.topic` is set on every output when `topic` is configured (the configured topic is always used). Each user action (button press, or slider
 release) emits exactly one message, on exactly one output.
 
 ## Example wiring (knxUltimate)
